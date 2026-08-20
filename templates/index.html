@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KeyGuard — Keylogger Detector</title>
+  <meta name="description" content="A local, private keylogger detector for Windows. Scans processes, autostart entries, scheduled tasks, and more. Nothing ever leaves your device.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%230071e3%22/><path d=%22M12 5.5a4 4 0 0 0-4 4v2H7a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-1v-2a4 4 0 0 0-4-4Zm0 1.7a2.3 2.3 0 0 1 2.3 2.3v2H9.7v-2A2.3 2.3 0 0 1 12 7.2Z%22 fill=%22white%22/></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect width="24" height="24" rx="6" fill="#0071e3"/>
+      <path d="M12 5.5a4 4 0 0 0-4 4v2H7a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-1v-2a4 4 0 0 0-4-4Zm0 1.7a2.3 2.3 0 0 1 2.3 2.3v2H9.7v-2A2.3 2.3 0 0 1 12 7.2Z" fill="white"/>
+    </svg>
+    <span class="site-nav__name">KeyGuard</span>
+    <span class="site-nav__tag">Runs locally · Nothing uploaded</span>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge reveal">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8.2-7 9-4-.8-7-4.5-7-9V6l7-3Z" stroke="#6e6e73" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        On-device scan
+      </div>
+      <h1 class="reveal">Know what's watching your keystrokes.</h1>
+      <p class="subtitle reveal" data-reveal-delay="80">
+        KeyGuard checks your Windows PC for keylogger activity — processes, autostart entries,
+        scheduled tasks, installed programs, and network connections. Everything runs locally.
+      </p>
+      <div class="hero-actions reveal" data-reveal-delay="140">
+        <button id="scanBtn" class="btn btn-primary">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Run Scan</span>
+        </button>
+        <button id="exportBtn" class="btn btn-secondary" disabled>Export Report</button>
+      </div>
+      <div id="adminNotice" class="admin-notice" hidden></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="results" class="results" hidden>
+      <div id="summaryBanner" class="summary-banner"></div>
+      <div id="sectionsGrid" class="sections-grid"></div>
+    </section>
+
+    <section id="howItWorks" class="how-it-works">
+      <div class="how-it-works__intro reveal">
+        <h2>Seven checks, one pass.</h2>
+        <p>Each area covers a different way keylogging software installs itself, runs, or gives itself away.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#1d1d1f" stroke-width="1.6"/><path d="M8 9h8M8 12h8M8 15h5" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Running processes</h3>
+          <p>Matches active processes against known keystroke-logging software, and flags anything launched from a temp folder.</p>
+        </div>
+        <div class="feature-card reveal" data-reveal-delay="60">
+          <div class="feature-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 4h9l3 3v13H6V4Z" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 4v3h3" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Autostart entries</h3>
+          <p>Reads Run/RunOnce registry keys, AppInit_DLLs, and the Winlogon shell value — classic places malware hides.</p>
+        </div>
+        <div class="feature-card reveal" data-reveal-delay="120">
+          <div class="feature-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Startup folder</h3>
+          <p>Lists everything set to launch at sign-in and flags known signatures.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1d1d1f" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Scheduled tasks</h3>
+          <p>Scans the Task Scheduler for tasks that reference known monitoring software.</p>
+        </div>
+        <div class="feature-card reveal" data-reveal-delay="60">
+          <div class="feature-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="#1d1d1f" stroke-width="1.6"/><path d="M4 9h16" stroke="#1d1d1f" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Installed programs</h3>
+          <p>Checks your installed-software list for known keylogger products, even if nothing is currently running.</p>
+        </div>
+        <div class="feature-card reveal" data-reveal-delay="120">
+          <div class="feature-card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12h4l2-5 4 10 2-5h4" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Network connections</h3>
+          <p>Looks at active outbound connections for processes matching known monitoring software — a sign of keystroke exfiltration.</p>
+        </div>
+      </div>
+
+      <div class="limits-note reveal">
+        <strong>What this won't catch:</strong> KeyGuard uses signature and persistence heuristics that run without a kernel driver.
+        Sophisticated, kernel-mode, or brand-new keyloggers can evade this kind of scan. Pair it with a reputable antivirus /
+        anti-rootkit tool, and run KeyGuard as Administrator for full coverage of registry and network checks.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>KeyGuard performs read-only checks and never modifies your system, kills a process, or sends data anywhere.</p>
+      <p>KeyGuard 1.0 · Heuristic scanner, not a replacement for full antivirus software.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
